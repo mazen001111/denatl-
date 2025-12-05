@@ -1,0 +1,363 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="ui.MainViewController"
+            stylesheets="@dental-clinic.css"
+>
+
+    <fx:define>
+        <ToggleGroup fx:id="paymentTypeGroup"/>
+    </fx:define>
+
+    <center>
+        <TabPane>
+            <tabs>
+
+                <!-- PATIENTS TAB -->
+                <Tab text="Patients" closable="false">
+                    <BorderPane>
+                        <center>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <Label text="Add New Patient" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="80" />
+                                        <ColumnConstraints minWidth="200" />
+                                    </columnConstraints>
+
+                                    <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="patientNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Phone:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="patientPhoneField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <TextField fx:id="patientEmailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Address:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                    <TextField fx:id="patientAddressField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                    <Label text="Date of Birth:" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                                    <DatePicker fx:id="patientDobPicker" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Button text="Add Patient" onAction="#handleAddPatient"/>
+
+                                <Label text="Patients List" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <TableView fx:id="patientsTable" prefHeight="200">
+                                    <columns>
+                                        <TableColumn fx:id="colPatientId" text="ID" prefWidth="50"/>
+                                        <TableColumn fx:id="colPatientName" text="Name" prefWidth="150"/>
+                                        <TableColumn fx:id="colPatientPhone" text="Phone" prefWidth="120"/>
+                                        <TableColumn fx:id="colPatientAddress" text="Address" prefWidth="180"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- DOCTORS TAB -->
+                <Tab text="Doctors" closable="false">
+                    <BorderPane>
+                        <center>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <Label text="Add New Doctor" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="100" />
+                                        <ColumnConstraints minWidth="200" />
+                                    </columnConstraints>
+
+                                    <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Phone:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorPhoneField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Email:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorEmailField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Specialty:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorSpecialtyField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+
+                                    <Label text="Work Start (HH:MM):" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorWorkStartField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                    <Label text="Work End (HH:MM):" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorWorkEndField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                    <Label text="Visit Price:" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+                                    <TextField fx:id="doctorVisitPriceField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Button text="Add Doctor" onAction="#handleAddDoctor"/>
+
+                                <Label text="Doctors List" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <TableView fx:id="doctorsTable" prefHeight="200">
+                                    <columns>
+                                        <TableColumn fx:id="colDoctorId" text="ID" prefWidth="50"/>
+                                        <TableColumn fx:id="colDoctorName" text="Name" prefWidth="150"/>
+                                        <TableColumn fx:id="colDoctorSpecialty" text="Specialty" prefWidth="150"/>
+                                        <TableColumn fx:id="colDoctorWorkHours" text="Hours" prefWidth="160"/>
+                                        <TableColumn fx:id="colDoctorVisitPrice" text="Visit Price" prefWidth="100"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- TREATMENTS TAB -->
+                <Tab text="Treatments" closable="false">
+                    <BorderPane>
+                        <center>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <Label text="Add Treatment" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="100" />
+                                        <ColumnConstraints minWidth="200" />
+                                    </columnConstraints>
+
+                                    <Label text="Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="treatmentNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Price:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="treatmentPriceField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Description:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <TextField fx:id="treatmentDescriptionField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Button text="Add Treatment" onAction="#handleAddTreatment"/>
+
+                                <Label text="Treatments List" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <TableView fx:id="treatmentsTable" prefHeight="200">
+                                    <columns>
+                                        <TableColumn fx:id="colTreatmentId" text="ID" prefWidth="50"/>
+                                        <TableColumn fx:id="colTreatmentName" text="Name" prefWidth="150"/>
+                                        <TableColumn fx:id="colTreatmentPrice" text="Price" prefWidth="100"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- APPOINTMENTS TAB -->
+                <Tab text="Appointments" closable="false">
+                    <BorderPane>
+                        <center>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <Label text="Book Appointment" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="150" />
+                                        <ColumnConstraints minWidth="220" />
+                                    </columnConstraints>
+
+                                    <Label text="Patient ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="apptPatientIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Doctor ID:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="apptDoctorIdField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Treatment:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <ComboBox fx:id="apptTreatmentCombo" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Price:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                    <TextField fx:id="apptTreatmentPriceField" GridPane.rowIndex="3" GridPane.columnIndex="1" editable="false"/>
+
+                                    <Label text="Date (YYYY-MM-DD):" GridPane.rowIndex="4" GridPane.columnIndex="0" />
+                                    <TextField fx:id="apptDateField" GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+
+                                    <Label text="Start Time (HH:MM):" GridPane.rowIndex="5" GridPane.columnIndex="0" />
+                                    <TextField fx:id="apptStartTimeField" GridPane.rowIndex="5" GridPane.columnIndex="1"/>
+
+                                    <Label text="End Time (HH:MM):" GridPane.rowIndex="6" GridPane.columnIndex="0" />
+                                    <TextField fx:id="apptEndTimeField" GridPane.rowIndex="6" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Button text="Book Appointment" onAction="#handleBookAppointment"/>
+
+                                <Label text="Appointments List" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <TableView fx:id="appointmentsTable" prefHeight="200">
+                                    <columns>
+                                        <TableColumn fx:id="colApptId" text="ID" prefWidth="50"/>
+                                        <TableColumn fx:id="colApptPatient" text="Patient" prefWidth="150"/>
+                                        <TableColumn fx:id="colApptDoctor" text="Doctor" prefWidth="150"/>
+                                        <TableColumn fx:id="colApptStart" text="Start Time" prefWidth="200"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- PRESCRIPTIONS TAB -->
+                <Tab text="Prescriptions" closable="false">
+                    <BorderPane>
+                        <center>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <Label text="New Prescription" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <!-- Only appointment ID + notes -->
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="130" />
+                                        <ColumnConstraints minWidth="220" />
+                                    </columnConstraints>
+
+                                    <Label text="Appointment ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="prescriptionAppointmentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Notes:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="prescriptionNotesField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Label text="Add Items to Prescription" style="-fx-font-size: 13px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="130" />
+                                        <ColumnConstraints minWidth="220" />
+                                    </columnConstraints>
+
+                                    <Label text="Medicine Name:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="itemMedicineNameField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Quantity:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <TextField fx:id="itemQuantityField" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+                                    <Label text="Instructions:" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <TextField fx:id="itemInstructionsField" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+                                    <Label text="Unit Price:" GridPane.rowIndex="3" GridPane.columnIndex="0" />
+                                    <TextField fx:id="itemUnitPriceField" GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Button text="Add Item" onAction="#handleAddPrescriptionItem"/>
+
+                                <TableView fx:id="prescriptionItemsTable" prefHeight="150">
+                                    <columns>
+                                        <TableColumn fx:id="colItemMedicine" text="Medicine" prefWidth="150"/>
+                                        <TableColumn fx:id="colItemQty" text="Qty" prefWidth="60"/>
+                                        <TableColumn fx:id="colItemUnitPrice" text="Unit Price" prefWidth="80"/>
+                                        <TableColumn fx:id="colItemLineTotal" text="Line Total" prefWidth="90"/>
+                                    </columns>
+                                </TableView>
+
+                                <Button text="Save Prescription" onAction="#handleSavePrescription"/>
+
+                                <Label text="Saved Prescriptions" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <TableView fx:id="prescriptionsTable" prefHeight="150">
+                                    <columns>
+                                        <TableColumn fx:id="colPrescriptionId" text="ID" prefWidth="50"/>
+                                        <TableColumn fx:id="colPrescriptionPatient" text="Patient" prefWidth="150"/>
+                                        <TableColumn fx:id="colPrescriptionTotal" text="Total" prefWidth="100"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+                <!-- PAYMENTS TAB -->
+                <Tab text="Payments" closable="false">
+                    <BorderPane>
+                        <center>
+                            <VBox spacing="10">
+                                <padding>
+                                    <Insets top="10" right="10" bottom="10" left="10"/>
+                                </padding>
+
+                                <Label text="New Payment" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <GridPane hgap="10" vgap="10">
+                                    <columnConstraints>
+                                        <ColumnConstraints minWidth="150" />
+                                        <ColumnConstraints minWidth="220" />
+                                    </columnConstraints>
+
+                                    <Label text="Appointment ID:" GridPane.rowIndex="0" GridPane.columnIndex="0" />
+                                    <TextField fx:id="paymentAppointmentIdField" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+                                    <Label text="Payment Type:" GridPane.rowIndex="1" GridPane.columnIndex="0" />
+                                    <HBox spacing="10" GridPane.rowIndex="1" GridPane.columnIndex="1">
+                                        <children>
+                                            <RadioButton fx:id="rbCash" text="Cash" toggleGroup="$paymentTypeGroup" selected="true"/>
+                                            <RadioButton fx:id="rbCard" text="Card" toggleGroup="$paymentTypeGroup"/>
+                                        </children>
+                                    </HBox>
+
+                                    <Label fx:id="paymentCardLast4Label" text="Card Last 4 (if Card):" GridPane.rowIndex="2" GridPane.columnIndex="0" />
+                                    <TextField fx:id="paymentCardLast4Field" GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+                                </GridPane>
+
+                                <Button text="Create Payment" onAction="#handleMakePayment"/>
+
+                                <Label text="Payments List" style="-fx-font-size: 14px; -fx-font-weight: bold;"/>
+
+                                <TableView fx:id="paymentsTable" prefHeight="200">
+                                    <columns>
+                                        <TableColumn fx:id="colPaymentId" text="ID" prefWidth="50"/>
+                                        <TableColumn fx:id="colPaymentType" text="Type" prefWidth="80"/>
+                                        <TableColumn fx:id="colPaymentAmount" text="Amount" prefWidth="100"/>
+                                        <TableColumn fx:id="colPaymentPatient" text="Patient" prefWidth="150"/>
+                                        <TableColumn fx:id="colPaymentDoctor" text="Doctor" prefWidth="150"/>
+                                        <TableColumn fx:id="colPaymentPrescriptionTotal" text="Prescription" prefWidth="110"/>
+                                    </columns>
+                                </TableView>
+                            </VBox>
+                        </center>
+                    </BorderPane>
+                </Tab>
+
+            </tabs>
+        </TabPane>
+    </center>
+
+    <bottom>
+        <Label fx:id="messageLabel" style="-fx-text-fill: red; -fx-font-weight: bold;">
+            <padding>
+                <Insets top="10" right="10" bottom="10" left="10"/>
+            </padding>
+        </Label>
+    </bottom>
+
+</BorderPane>

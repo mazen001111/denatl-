@@ -1,0 +1,360 @@
+.root {
+    -color-primary: #1d4ed8;          /* main blue */
+    -color-primary-light: #e0edff;
+    -color-primary-soft: #eff4ff;
+    -color-primary-strong: #1e40af;
+
+    -color-accent: #0ea5e9;           /* cyan accent */
+    -color-bg: #f5f7fb;               /* page background */
+    -color-surface: #ffffff;          /* cards / panels */
+    -color-surface-alt: #f0f4ff;
+
+    -color-border-subtle: #d4dbe8;
+    -color-border-strong: #a5b4d6;
+
+    -color-text-main: #1f2933;
+    -color-text-muted: #6b7280;
+    -color-danger: #dc2626;
+
+    -fx-font-family: "Segoe UI", "Roboto", "Helvetica Neue", Arial, sans-serif;
+    -fx-background-color: -color-bg;
+}
+
+/* ---------- ROOT LAYOUT ---------- */
+
+.border-pane {
+    -fx-background-color: -color-bg;
+}
+
+/* Optional: if you add a title Label in the top area with styleClass="app-title" */
+.app-title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary-strong;
+    -fx-padding: 16 20 10 20;
+}
+
+/* ---------- TABS ---------- */
+
+.tab-pane {
+    -fx-background-color: transparent;
+}
+
+.tab-pane > .tab-header-area {
+    -fx-background-color: -color-surface;
+    -fx-padding: 5 10 0 10;
+    -fx-border-color: transparent transparent -color-border-subtle transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tab-pane .tab-header-background {
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab {
+    -fx-background-insets: 0;
+    -fx-background-radius: 10 10 0 0;
+    -fx-padding: 6 18 6 18;
+    -fx-background-color: transparent;
+}
+
+.tab-pane .tab .tab-label {
+    -fx-text-fill: -color-text-muted;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+}
+
+.tab-pane .tab:hover {
+    -fx-background-color: -color-primary-soft;
+}
+
+.tab-pane .tab:selected {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border-subtle -color-border-subtle transparent -color-border-subtle;
+    -fx-border-width: 1;
+}
+
+.tab-pane .tab:selected .tab-label {
+    -fx-text-fill: -color-primary-strong;
+}
+
+/* Content area under tabs */
+.tab-pane > .tab-content-area {
+    -fx-background-color: transparent;
+    -fx-padding: 10 10 15 10;
+}
+
+/* ---------- PANELS / SECTIONS (inside each tab) ---------- */
+
+.vbox {
+    -fx-background-color: -color-surface;
+    -fx-background-radius: 14;
+    -fx-padding: 16;
+    -fx-spacing: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.12), 14, 0.2, 0, 4);
+    -fx-border-color: -color-border-subtle;
+    -fx-border-radius: 14;
+}
+
+/* ---------- HEADERS / LABELS ---------- */
+
+.label {
+    -fx-text-fill: -color-text-main;
+    -fx-font-size: 12.5px;
+}
+
+/* Your bold section titles already use inline style;
+   this gives them a consistent color */
+.label:focused {
+    -fx-text-fill: -color-text-main;
+}
+
+/* If you want special styling for “section” titles,
+   give them styleClass="section-title" in FXML. */
+.section-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary-strong;
+}
+
+/* Small helper subtitles (e.g. "Add Items to Prescription") */
+.subsection-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-text-muted;
+}
+
+/* Bottom message label (you already use fx:id="messageLabel") */
+#messageLabel {
+    -fx-text-fill: -color-danger;
+    -fx-font-weight: bold;
+    -fx-font-size: 13px;
+}
+
+/* ---------- FORM CONTROLS (TextField, DatePicker, ComboBox) ---------- */
+
+.text-field,
+.date-picker,
+.combo-box-base {
+    -fx-background-color: -color-surface-alt;
+    -fx-text-fill: -color-text-main;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: -color-border-subtle;
+    -fx-border-width: 1;
+    -fx-padding: 6 10 6 10;
+    -fx-font-size: 12.5px;
+}
+
+.text-field:focused,
+.date-picker:focused,
+.combo-box-base:focused {
+    -fx-border-color: -color-primary;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.35), 10, 0.3, 0, 1);
+}
+
+/* Prompt text */
+.text-field .text-field,
+.text-field:focused .text-field {
+    -fx-prompt-text-fill: derive(-color-text-muted, 20%);
+}
+
+/* DatePicker arrow button */
+.date-picker > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.date-picker > .arrow-button:hover {
+    -fx-background-color: -color-primary-soft;
+}
+
+/* ComboBox arrow button */
+.combo-box-base > .arrow-button {
+    -fx-background-color: transparent;
+}
+
+.combo-box-base > .arrow-button:hover {
+    -fx-background-color: -color-primary-soft;
+}
+
+/* ---------- BUTTONS ---------- */
+
+.button {
+    -fx-background-radius: 999;
+    -fx-padding: 7 16 7 16;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+    -fx-cursor: hand;
+    -fx-border-color: transparent;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(37, 99, 235, 0.35), 9, 0.3, 0, 2);
+}
+
+.button:hover {
+    -fx-background-color: -color-primary-strong;
+}
+
+.button:pressed {
+    -fx-background-color: -color-primary-strong;
+    -fx-effect: none;
+    -fx-translate-y: 1;
+}
+
+.button:disabled {
+    -fx-background-color: #cbd5f5;
+    -fx-text-fill: #9ca3af;
+    -fx-effect: none;
+}
+
+/* If you want a secondary (outline) style,
+   set styleClass="secondary-button" in FXML */
+.secondary-button {
+    -fx-background-color: transparent;
+    -fx-text-fill: -color-primary-strong;
+    -fx-border-color: -color-primary-strong;
+    -fx-border-radius: 999;
+    -fx-effect: none;
+}
+
+.secondary-button:hover {
+    -fx-background-color: -color-primary-soft;
+}
+
+/* ---------- RADIO BUTTONS & PAYMENT HBOX ---------- */
+
+.radio-button {
+    -fx-text-fill: -color-text-main;
+    -fx-font-size: 12.5px;
+}
+
+.radio-button .radio {
+    -fx-border-color: -color-border-strong;
+    -fx-border-width: 1.2;
+    -fx-background-color: white;
+}
+
+.radio-button:selected .radio {
+    -fx-background-color: -color-primary;
+    -fx-border-color: -color-primary;
+}
+
+.radio-button:selected .dot {
+    -fx-background-color: white;
+}
+
+/* Generic HBox used for radio group alignment */
+.hbox {
+    -fx-alignment: CENTER_LEFT;
+}
+
+/* ---------- GRIDPANE FORM LAYOUT ---------- */
+
+.grid-pane {
+    -fx-vgap: 8;
+    -fx-hgap: 10;
+}
+
+.grid-pane .label {
+    -fx-text-fill: -color-text-muted;
+}
+
+/* ---------- TABLES (Patients, Doctors, Treatments, etc.) ---------- */
+
+.table-view {
+    -fx-background-color: -color-surface;
+    -fx-border-color: -color-border-subtle;
+    -fx-border-radius: 10;
+    -fx-background-radius: 10;
+    -fx-table-cell-border-color: #e5e7eb;
+    -fx-padding: 4;
+    -fx-focus-color: transparent;
+}
+
+.table-view:focused {
+    -fx-focus-color: transparent;
+}
+
+/* Column header area */
+.table-view .column-header-background {
+    -fx-background-color: -color-primary-light;
+    -fx-background-radius: 10 10 0 0;
+    -fx-border-color: transparent transparent -color-border-subtle transparent;
+}
+
+.table-view .column-header,
+.table-view .column-header .label {
+    -fx-alignment: CENTER-LEFT;
+    -fx-font-size: 12px;
+    -fx-font-weight: bold;
+    -fx-text-fill: -color-primary-strong;
+}
+
+/* Table rows */
+.table-view .table-row-cell {
+    -fx-background-color: white;
+    -fx-cell-size: 26;
+}
+
+.table-view .table-row-cell:odd {
+    -fx-background-color: #f9fbff;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: -color-primary;
+    -fx-text-fill: white;
+}
+
+.table-view .table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+/* Hover effect on rows */
+.table-view .table-row-cell:hover {
+    -fx-background-color: -color-primary-soft;
+}
+
+/* Scroll bars subtle styling */
+.table-view .virtual-flow .scroll-bar:vertical,
+.table-view .virtual-flow .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.scroll-bar .thumb {
+    -fx-background-color: #cbd5f5;
+    -fx-background-radius: 999;
+}
+
+/* ---------- SPECIFIC TABLE IDs (optional tweaks) ---------- */
+
+/* e.g., appointments table a bit taller rows */
+#appointmentsTable .table-row-cell {
+    -fx-cell-size: 28;
+}
+
+/* ---------- PRESCRIPTION ITEMS / PAYMENTS (they use same base styles) ---------- */
+
+/* you can target by id if you want different look, e.g.:
+
+#paymentsTable .column-header-background {
+    -fx-background-color: -color-primary-soft;
+}
+*/
+
+/* ---------- TOOLTIP (if you add any later) ---------- */
+
+.tooltip {
+    -fx-background-color: rgba(15, 23, 42, 0.95);
+    -fx-text-fill: white;
+    -fx-padding: 6 10 6 10;
+    -fx-background-radius: 6;
+    -fx-font-size: 11px;
+}
+
+/* ---------- FOCUS RINGS REMOVAL FOR CLEANER LOOK ---------- */
+
+:focused {
+    -fx-focus-color: transparent;
+    -fx-faint-focus-color: transparent;
+}
