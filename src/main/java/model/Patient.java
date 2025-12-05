@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 import java.time.LocalDate;
 
 /**
+ * Represents a patient in the dental clinic system.
+ * Extends Person and implements Comparable for sorting by name.
  *
  * @author Som3aa
  */
-
 public class Patient extends Person implements Comparable<Patient>
 {
 

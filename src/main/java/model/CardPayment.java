@@ -1,16 +1,13 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 import java.time.LocalDateTime;
 
 /**
+ * Represents a card payment in the dental clinic system.
+ * Includes tracking of the last 4 digits of the card used.
  *
  * @author Som3aa
  */
-
 public class CardPayment extends Payment
 {
 

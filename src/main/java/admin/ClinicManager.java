@@ -1,7 +1,3 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package admin;
 
 import exceptions.DoctorOutOfWorkingHoursException;
@@ -21,11 +17,14 @@ import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
+
 /**
+ * Central manager class for the dental clinic system.
+ * Handles all business logic for managing patients, doctors, appointments,
+ * prescriptions, and payments with in-memory storage.
  *
  * @author Som3aa
  */
-
 public class ClinicManager
 {
 

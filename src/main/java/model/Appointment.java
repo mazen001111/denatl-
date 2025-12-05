@@ -1,17 +1,14 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 import enums.AppointmentStatus;
 import java.time.LocalDateTime;
 
 /**
+ * Represents an appointment between a patient and a doctor.
+ * Includes treatment information and implements Comparable for sorting by time.
  *
  * @author Som3aa
  */
-
 public class Appointment implements Comparable<Appointment>
 {
 

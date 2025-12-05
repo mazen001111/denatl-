@@ -1,16 +1,12 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 import java.time.LocalDateTime;
 
 /**
+ * Represents a cash payment in the dental clinic system.
  *
  * @author Som3aa
  */
-
 public class CashPayment extends Payment
 {
 

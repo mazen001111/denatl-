@@ -1,14 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package exceptions;
 
 /**
+ * Exception thrown when appointment data is invalid or malformed.
  *
  * @author Som3aa
  */
-
 public class InvalidAppointmentException extends Exception
 {
 
