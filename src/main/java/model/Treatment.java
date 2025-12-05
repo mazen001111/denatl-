@@ -1,14 +1,10 @@
-/*
- * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/Classes/Class.java to edit this template
- */
 package model;
 
 /**
+ * Represents a dental treatment with pricing information.
  *
  * @author Som3aa
  */
-
 public class Treatment
 {
     private int id;
@@ -57,5 +53,15 @@ public class Treatment
     public void setDescription(String description)
     {
         this.description = description;
+    }
+
+    /**
+     * Returns the treatment name for display in UI components like ComboBox.
+     * For debugging with more details, use: id + " - " + name + " ($" + price + ")"
+     */
+    @Override
+    public String toString()
+    {
+        return name;
     }
 }

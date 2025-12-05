@@ -69,4 +69,10 @@ public class PrescriptionItem
         return quantity * unitPrice;
     }
 
+    @Override
+    public String toString()
+    {
+        return String.format("%s x%d @ $%.2f = $%.2f",
+                medicineName, quantity, unitPrice, getLineTotal());
+    }
 }

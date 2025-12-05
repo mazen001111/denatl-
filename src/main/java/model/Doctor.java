@@ -73,4 +73,11 @@ public class Doctor extends Person
     {
         System.out.println("Doctor #" + id + " - " + name + " (" + specialty + "), works " + workStart + " to " + workEnd + ", visit price=" + visitPrice);
     }
+
+    @Override
+    public String toString()
+    {
+        return String.format("Dr. %s (%s) - Hours: %s to %s",
+                name, specialty, workStart, workEnd);
+    }
 }
