@@ -53,7 +53,13 @@ public class Patient extends Person implements Comparable<Patient>
 
     @Override
     public int compareTo(Patient other)
-    { //this is for sortin patients by name
+    {
         return this.name.compareToIgnoreCase(other.name);
+    }
+
+    @Override
+    public String toString()
+    {
+        return String.format("Patient #%d: %s (DOB: %s)", id, name, dateOfBirth);
     }
 }

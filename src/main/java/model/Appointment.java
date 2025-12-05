@@ -81,9 +81,16 @@ public class Appointment implements Comparable<Appointment>
         return doctorFee + treatmentFee;
     }
 
-    @Override //for sorting according to the time stamp
+    @Override
     public int compareTo(Appointment other)
     {
         return this.startTime.compareTo(other.startTime);
+    }
+
+    @Override
+    public String toString()
+    {
+        return String.format("Appointment #%d: %s with Dr. %s on %s",
+                id, patient.getName(), doctor.getName(), startTime);
     }
 }

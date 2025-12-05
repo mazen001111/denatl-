@@ -32,4 +32,11 @@ public class CardPayment extends Payment
     {
         return "Card";
     }
+
+    @Override
+    public String toString()
+    {
+        return String.format("Card Payment #%d - $%.2f (****%s) on %s",
+                id, amount, cardLast4Digits, paymentDateTime);
+    }
 }

@@ -88,4 +88,10 @@ public class Prescription implements Comparable<Prescription> {
     public int compareTo(Prescription other) {
         return this.date.compareTo(other.date);
     }
+
+    @Override
+    public String toString() {
+        return String.format("Prescription #%d for %s - %d items, Total: $%.2f",
+                id, patient.getName(), items.size(), getTotalCost());
+    }
 }

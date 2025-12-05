@@ -24,4 +24,11 @@ public class CashPayment extends Payment
     {
         return "Cash";
     }
+
+    @Override
+    public String toString()
+    {
+        return String.format("Cash Payment #%d - $%.2f on %s",
+                id, amount, paymentDateTime);
+    }
 }

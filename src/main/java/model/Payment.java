@@ -71,4 +71,11 @@ public abstract class Payment { // Abstract
     }
 
     public abstract String getPaymentType(); //cash or visa
+
+    @Override
+    public String toString()
+    {
+        return String.format("%s Payment #%d - $%.2f",
+                getPaymentType(), id, amount);
+    }
 }
